@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "projectId": "f26-324228734-01",
+  "ownerId": 324228734,
+  "cohort": "f26",
+  "slot": "01",
+  "title": "World Travel Atlas",
+  "summary": "Explore thirteen cities on a world map, follow travel themes across borders, and save places for a future trip.",
+  "category": "Everyday tools",
+  "tags": [
+    "Travel",
+    "Maps",
+    "City guides"
+  ],
+  "tools": [
+    "Codex"
+  ],
+  "cover": {
+    "src": "cover.jpg",
+    "alt": "Illustrated world travel map with dotted routes, destination markers, and a compass rose."
+  },
+  "screenshots": [],
+  "story": {
+    "problem": "When I am curious about a city, I want to see what I could experience there and discover similar places elsewhere. World Travel Atlas gives travelers a way to browse by city or by interest.",
+    "built": "An interactive world map leads to 29 illustrated place cards across thirteen cities. Eight themes connect places across cities, and a saved list keeps favorites in the same browser.",
+    "aiUse": "I used Codex during development to assemble the interface, write the map and filtering logic, and test the browser interactions.",
+    "humanDecisions": "I made cross-city theme browsing a core feature and chose places that travelers can compare by interest. The illustrated cover uses Natural Earth map data.",
+    "limitations": "The atlas covers thirteen selected cities. Place cards are editorial snapshots and do not include live hours or route planning. Saved places are stored in the current browser."
+  },
+  "links": {
+    "demo": "https://world-travel-atlas-field-guide.peacefulpivot3.chatgpt.site/",
+    "video": null,
+    "source": null
+  }
+}
