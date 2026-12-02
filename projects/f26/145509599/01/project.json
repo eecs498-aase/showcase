@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "projectId": "f26-12345678-01",
+  "ownerId": 145509599,
+  "cohort": "f26",
+  "slot": "01",
+  "title": "Word Chemist",
+  "summary": "Solve Minute Cryptic-style clues to move down a Crossclimb-style ladder of words, with a leaderboard so players can compete to win best solve time.",
+  "category": "Games",
+  "tags": ["Word game, Web app, Leaderboard"],
+  "tools": ["React", "PostgreSQL", "Codex"],
+  "cover": {
+    "src": "cover.webp",
+    "alt": " 'Word Chemist' logo followed by 'The Wordplay Laboratory. Solve each clue. Climb to the finish.' Text is surrounded by a potion bottle and bubbles."
+  },
+  "screenshots": [
+    {
+      "src": "game.webp",
+      "alt": "Screenshot of an in progress game. Three words have been solved, and the fourth clue is about to be checked. The timer shows 23 seconds."
+    },
+    {
+      "src": "leaderboard.webp",
+      "alt": "Screenshot of the leaderboard for 'A Bear's Breadth' puzzle. michfan123 is ranked first (14 sec) and grace15 is ranked second (19 sec)."
+    },
+    {
+      "src": "profile.webp",
+      "alt": "Screenshot of michfan123's profile, which shows a button to change their username. Below that is the user's personal bests for all of the available puzzles, wich displays the best time or 'Not solved yet.'"
+    },
+    {
+      "src": "manage-puzzles.webp",
+      "alt": "Screenshot of the puzzle management screen which allows admin accounts to edit or remove all available puzzles."
+    }
+
+  ],
+  "story": {
+    "problem": "As an avid daily word and LinkedIn games player, I wanted to combine two of my favorite games into one: Crossclimb + Minute Cryptic. Each puzzle starts with a single word, and you solve a chain of clues to climb down the ladder, with every answer built from the one before it. Every clue hides a bit of wordplay, which turns a simple word ladder into a challenging, competitive puzzle.",
+    "built": "Word Chemist is a TypeScript React app that features a word ladder puzzle where you start with one word and solve a chain of clues, each turning the previous answer into the next one. The clues use Minute Cryptic-style moves: anagrams, reversals, homophones, hidden words, adding/removing letters with cryptic abbreviations, and compound words. Puzzles along with user profiles are stored in Supabase. Each attempt is timed, allowing players to compete with each other on public leaderboards. Admin accounts can also edit and delete existing puzzles from the frontend interface.",
+    "aiUse": "I used Codex as a planning and coding assistant throughout the project. It helped me refine the game rules, work through design choices, and draft and review design documents before implementation. While coding, it helped build the React interface, connect Supabase features, apply the visual theme, add puzzle-management controls, and investigate game-function errors.",
+    "humanDecisions": "I took an iterative approach to designing and building: I first used the Elephant-Goldfish model to build a local MVP with hand-written puzzles in a JSON file, then revisited the design to add profiles and leaderboards and move puzzle storage to Supabase. This let me get the core game working before taking on accounts and a backend. I chose a puzzle list over a daily challenge so players can pick what they want to solve, and sequential clues with retries so each ladder remains approachable even when a clue is difficult. I chose optional sign-in so guests can still play, while signed-in players can save best times and compare them on per-puzzle leaderboards. For published puzzle changes, I chose versioning and retirement over editing or permanently deleting existing records, preserving the meaning of past runs and leaderboard times.",
+    "limitations": "New puzzles must still be entered through the Supabase Dashboard; there is no in-app create mode and manual puzzle creation limits this from being a daily game. The database also currently assumes puzzles entered by the user are correct without performing any validation first. The app also uses Supabase’s default email service, which limits the number of authentication emails sent per hour, so sign-up confirmations and password resets may be delayed or temporarily unavailable."
+  },
+  "links": {
+    "demo": "https://graceliu15.github.io/word-chemist/",
+    "video": null,
+    "source": "https://github.com/graceliu15/word-chemist"
+  }
+}
