@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "projectId": "f26-157238758-01",
+  "ownerId": 157238758,
+  "cohort": "f26",
+  "slot": "01",
+  "title": "Club Hub",
+  "summary": "Club Hub helps college club boards plan events, coordinate marketing, and track recurring meetings from one private workspace.",
+  "category": "Everyday tools",
+  "tags": [
+    "Student organizations",
+    "Event planning",
+    "Team coordination"
+  ],
+  "tools": [
+    "Python",
+    "SQLite",
+    "Codex"
+  ],
+  "cover": {
+    "src": "club-hub-party-desktop.png",
+    "alt": "Club Hub’s event board shows four columns: Needs info, Ready to make, In marketing, and All set. Each event card has a progress meter, and completed events are highlighted in mint green."
+  },
+  "screenshots": [
+    {
+      "src": "club-hub-with-meetings-calendar-desktop.png",
+      "alt": "Club Hub’s monthly calendar shows club events alongside recurring board meetings."
+    },
+    {
+      "src": "club-hub-with-meetings-my-tasks-desktop.png",
+      "alt": "The My Tasks page shows assigned marketing work, missing event details, and cancellation reminders."
+    },
+    {
+      "src": "club-hub-with-meetings-meetings-desktop.png",
+      "alt": "The Meetings page shows upcoming core and full board meetings, including cancelled and rescheduled occurrences."
+    }
+  ],
+  "story": {
+    "problem": "Our club board kept event details in a spreadsheet, dates on a calendar, and updates in group texts. As part of the marketing team, I had to chase directors for missing information and work out posting dates by hand, and an event could sit on the calendar for days with nothing filled in. When a meeting moved or an event was cancelled, board members could easily miss the update. I wanted one place where anyone on the board can see exactly what is missing, who owns it, and what has changed.",
+    "built": "Club Hub is a private, join-code web app built with Python and SQLite. One event record powers a shared calendar, a four-column event board, and each marketer's My Tasks page. Every event shows which details are missing and who is responsible, and the Waiting on info badge clears on its own as fields are filled in. Plain code calculates the flyer, Instagram post and story deadlines and flags late items. An event reaches All set when the required details are filled in, a board member is assigned to food or No food is selected, and both the flyer and Instagram post are marked done, and the app celebrates. Events can be cancelled and restored without disappearing. The calendar also shows alternating biweekly board meetings, with clear labels for rescheduled or cancelled ones. A Generate button drafts an Instagram caption, flyer notes and an optional agenda, which a person can accept, edit or redo. A seed script creates a fake-data demo.",
+    "aiUse": "I used Codex with the course's seven-step workflow: it helped turn the board's process into a spec, write a design doc, and implement the app in steps with regression tests. A fresh-context Goldfish review of the design caught gaps before any code, such as a first model check that depended on code not yet written and a Complete button with no stale-edit protection. A mean-review pass after the build found browser state bugs that could wipe typed text, which I had Codex fix. Inside Club Hub, a model only drafts captions, flyer notes and agendas. It never sets dates, posts anything, or marks work done. I tested generation with simulated responses because the live Toolkit request returned HTTP 401.",
+    "humanDecisions": "I decided what All set means for our club: required details are filled in, food is covered or marked No food to , and the flyer and Instagram post are done. I decided that ordinary code, not the AI, calculates every deadline so dates are always correct and testable, and that no draft is used until a person accepts it. I kept cancelled events visible so marketing can take down a post that is already up, and I made meeting changes president-only while keeping the calendar visible to the whole board. Edits use a version check so two people cannot silently overwrite each other. I cut the scope to a must-ship list and ran the demo locally instead of spending days on hosting. I checked these decisions with automated tests and by walking through the seeded demo in Chrome at desktop and phone widths.",
+    "limitations": "The demo runs locally with seeded fake data, so board members cannot yet use it from separate devices. The README walks visitors through setup, and the demo needs no AI key. Live AI generation still needs working Toolkit access, and saved drafts need a manual review after event details change. There is no password reset, no login rate limiting, and no notifications, so marketing has to check the page. Attendance imports, photo galleries and remote deployment are deferred, and some lower-priority review findings were skipped."
+  },
+  "links": {
+    "demo": null,
+    "video": null,
+    "source": "https://github.com/spochoa/498-showcase-spochoa"
+  }
+}
