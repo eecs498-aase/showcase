@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "projectId": "f26-179530936-01",
+  "ownerId": 179530936,
+  "cohort": "f26",
+  "slot": "01",
+  "title": "jobpilot: a local job-application copilot",
+  "summary": "Finds matching jobs in public job lists, tailors a one-page resume without inventing anything, and fills the application for you to check.",
+  "category": "Everyday tools",
+  "tags": ["Job search", "Browser automation", "LLM tools"],
+  "tools": ["Python", "SQLite"],
+  "cover": {
+    "src": "cover.webp",
+    "alt": "jobpilot's Jobs page with sample data: a dark sidebar counting matched, tailored and applied jobs, and a table of roles with fit scores, resume version and Apply buttons."
+  },
+  "screenshots": [
+    {
+      "src": "job-details.webp",
+      "alt": "A job detail panel for a sample Data Analyst role, showing a fit score of 91, buttons to apply or re-tailor the resume, a link to the tailored PDF and the job description."
+    },
+    {
+      "src": "tailored-resume.webp",
+      "alt": "A one-page resume that jobpilot generated for a fictional candidate, with education, experience, research, projects and skills sections."
+    },
+    {
+      "src": "questions.webp",
+      "alt": "The Questions page listing two application questions jobpilot could not answer on its own, with a dropdown, a text box, a Draft with AI button and Save answers."
+    },
+    {
+      "src": "applied-tracker.webp",
+      "alt": "The Applied tracker with sample applications at different stages (applied, online assessment, interviewing, rejected, offer), portal links, follow-up dates and notes."
+    }
+  ],
+  "story": {
+    "problem": "Applying to entry-level data and software jobs means going through hundreds of postings in community-maintained GitHub lists, rewriting the same resume bullets for each one, and typing the same facts into Greenhouse, Lever and Workday forms again and again. Tools like Simplify and Jobright help, but they run in someone else's cloud with your data. I wanted the same help running on my own laptop, where I control every word that goes out and nothing is submitted without my say.",
+    "built": "jobpilot is a Python app with a local web dashboard. It pulls postings from GitHub job-list repos (JSON listings or README tables), filters them by title, location, age and other rules, fetches each job description through public ATS APIs, and ranks the matches. For a chosen job it picks the right resume version, rewrites the existing bullets toward the description, and renders a one-page PDF plus a changes report. Apply opens a Playwright browser and fills the form: first from the user's settings and saved answers, then with one batched AI request for whatever is left, then by asking the user. Questions it cannot answer collect on one page, and each answer is remembered for similar questions later. An optional autopilot checks for new postings every few hours, applies only on allow-listed sites when every required field is filled, never applies to the same job twice, and moves everything else to a Needs you queue. A tracker records stages from applied to offer and exports CSV. All data stays in SQLite and local folders.",
+    "aiUse": "I built jobpilot with Claude as a coding partner: it helped write the scraping, form-filling and dashboard code and the test suite, while I set the rules and reviewed the behavior. Inside the app, an LLM ranks the top matches, rewrites resume bullets, converts a PDF resume into the structured profile, and drafts answers to open questions such as why this company. By default it runs through the Claude Code command line, so it uses an existing Claude subscription instead of an API key; an Anthropic or OpenAI key, a local Ollama model, or no AI at all (keyword-only mode) also work.",
+    "humanDecisions": "The main rule I set is that the AI may not make up experience. It can only rephrase bullets that are already in the profile, and a guard rejects any rewrite that adds a number or a tool the original bullet did not have, falling back to the original text. Every job gets a changes report showing what was rewritten and what was rejected. Yes-or-no facts left blank in the settings are never guessed. AI answers are checked against the form's real options and length limits, and AI-written fields are highlighted so they get read before submitting. I made human review the default and left CAPTCHAs for the user instead of trying to get around them. I checked the work with pytest against saved Greenhouse, Lever, Workday and Jobright pages, plus a mock model that deliberately invents numbers and tools to confirm the guard catches them, and by reading filled forms before they were sent.",
+    "limitations": "Only Greenhouse, Lever and Ashby are filled almost fully on their own; Workday, iCIMS and similar sites need the user to sign in or open the form first, and CAPTCHAs always stop for a person. Some job sites do not allow automated applications in their terms, so autopilot is off by default and submissions wait for review. AI-written answers can still be generic or wrong and need reading. The app only runs while the computer is awake, depends on the format of the job lists it reads, and AI use counts toward the user's plan limits. There is no hosted demo; the screenshots use a fictional profile and fictional companies."
+  },
+  "links": {
+    "demo": null,
+    "video": null,
+    "source": null
+  }
+}
