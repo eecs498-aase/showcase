@@ -1,0 +1,39 @@
+
+{
+  "schemaVersion": 1,
+  "projectId": "f26-54744816-01",
+  "ownerId": 54744816,
+  "cohort": "f26",
+  "slot": "01",
+  "title": "Job Radar: AI-Powered Job Search & Tracking",
+  "summary": "An AI-powered job search dashboard that discovers, filters, and tracks early-career tech opportunities, applications, and resumes in one place.",
+  "category": "Everyday tools",
+  "tags": ["AI", "Job Search", "Automation"],
+  "tools": ["TypeScript", "React", "SQLite", "Codex"],
+  "cover": {
+    "src": "cover.webp",
+    "alt": "Job Radar dashboard showing technical job listings, search filters, and AI screening controls."
+  },
+  "screenshots": [
+    {
+      "src": "screenshot-01.webp",
+      "alt": "Job Radar's empty resume library, with a search field, a tech stack filter, and a button to create the first resume."
+    },
+    {
+      "src": "screenshot-02.webp",
+      "alt": "Job Radar settings showing the daily AI screening limit, off-peak scheduling controls, and an audit of local screening results."
+    }
+  ],
+  "story": {
+    "problem": "Searching for internships and new graduate positions requires repeatedly checking numerous company career pages and job boards. Existing platforms often contain duplicate, outdated, or irrelevant listings. As a student actively searching for technical roles, I wanted a centralized system that could discover relevant opportunities automatically while keeping track of applications and resume versions.",
+    "built": "I built Job Radar, a locally hosted job discovery and application management platform. It integrates 46 crawling adapters, scheduled hourly synchronization, job normalization, multi-layer deduplication, and AI-powered screening. Users can filter opportunities by company, location, role, and technical skills, track application status changes, manage resume versions and PDF documents, and monitor synchronization progress and AI usage. The application uses a modular TypeScript architecture, a React frontend, and Cloudflare-compatible storage with local SQLite persistence.",
+    "aiUse": "I used OpenAI Codex as an AI coding agent throughout the development process, assisting with feature implementation, debugging, architectural refactoring, and test development. I retained responsibility for product requirements, architectural decisions, and reviewing generated changes. Within the application itself, Job Radar integrates DeepSeek to classify job descriptions, identify early-career opportunities, and extract technical skills and experience requirements. Deterministic pre-screening, evidence validation, content-based caching, and configurable request budgets improve reliability and control inference costs.",
+    "humanDecisions": "The system is designed around explicit engineering constraints rather than unrestricted AI automation. Key decisions include separating deterministic filtering from probabilistic classification, using database uniqueness constraints for deduplication, preserving application snapshots independently of expiring job listings, and enforcing module boundaries through lint rules. The project includes unit tests, mocked API responses, adapter regression tests, type checking, smoke tests, and browser integration tests to evaluate correctness and maintainability.",
+    "limitations": "The current application is primarily designed for local, single-user operation. Recruitment websites may change their APIs or restrict automated access, and some listings do not provide reliable publication dates. AI classification can produce incorrect results despite evidence validation. Continuous synchronization requires a running background scheduler, and AI screening requires a configured API key. Some integration test failures and synchronization refactoring remain unresolved."
+  },
+  "links": {
+    "demo": null,
+    "video": null,
+    "source": "https://github.com/somethinggoodenough/JobTracker"
+  }
+}
