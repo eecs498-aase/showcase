@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "projectId": "f26-158234494-01",
+  "ownerId": 158234494,
+  "cohort": "f26",
+  "slot": "01",
+  "title": "Exam Study Agent: mock exams from your own lecture slides",
+  "summary": "Upload your lecture slides and past exams; AI agents write a mock exam from them, grade your answers with page references, and track your weak topics.",
+  "category": "Learning",
+  "tags": [
+    "Exam prep",
+    "AI agents",
+    "Search"
+  ],
+  "tools": [
+    "Python",
+    "TypeScript",
+    "React"
+  ],
+  "cover": {
+    "src": "cover.png",
+    "alt": "A mock exam titled Google Spanner Practice Quiz, 5 questions and 10 points, written from the request 5 multiple choice on Spanner. Question 1 asks what TrueTime guarantees, with four options."
+  },
+  "screenshots": [
+    {
+      "src": "screenshot-01.png",
+      "alt": "Setting up a study session: two Spanner lecture decks marked ready, an upload box with a picker for the kind of file, and a Start session button."
+    },
+    {
+      "src": "screenshot-02.png",
+      "alt": "After the session starts, its files are locked and the Write a mock exam box shows the request and a spinner while the exam writer reads the slides."
+    },
+    {
+      "src": "screenshot-03.png",
+      "alt": "Results scoring 4 of 10: for each question the student's answer, points earned, feedback, the correct answer and the slide page to study."
+    },
+    {
+      "src": "screenshot-04.png",
+      "alt": "The course page: study sessions and a topic table with pages of material and a score per topic, red below 70 percent and grey when untested."
+    }
+  ],
+  "story": {
+    "problem": "The best way to study for an exam is a realistic practice exam, but most courses release only one or two past exams, and they don't tell you which topics you are weak at. A general chatbot will happily write questions, but they drift away from what the lectures actually covered, and it can't show you where in the slides an answer comes from. I wanted a tool for students that writes mock exams only from their own course materials, shaped like their real past exams, grades the answers with feedback that points back to slide pages, and remembers which topics need more work from one study session to the next.",
+    "built": "A web app where each student has courses and study sessions. In a session you upload lecture slides, notes and past exams as PDF or PowerPoint. A background worker reads each file, transcribes scanned or image-only pages with Gemini's vision model, groups the pages into topics, and indexes the text for hybrid search, which matches meaning as well as exact terms like TrueTime or Theorem 3.2. Past exams are not searchable; only their shape is kept: how many questions of each type, and their points. When every file is ready you start the session, which locks its files. Then you type a request such as \"5 multiple choice on Spanner\". An exam-writing agent plans the exam from the session's topics, the past exams' shape and your weakest topics, searches the slides, and saves questions that each cite the pages they come from. A checker rejects an exam whose citations point to pages that don't exist or whose topics aren't in the course, and the agent fixes it and tries again. You take the exam in the browser, which never receives the answer key before grading. Multiple-choice and blank answers are graded by plain code; written answers go to a grading agent that gives partial credit against a rubric and cites the slides. The results page shows each answer, its points, feedback, the correct or model answer and the pages to study, and the course page shows a score for every topic. The stack is FastAPI, Google's Agent Development Kit, Celery, Postgres, Qdrant, Redis and Next.js, run with Docker Compose.",
+    "aiUse": "Inside the app, two agents built with Google's Agent Development Kit run on Gemini. They choose their own tool calls (read the session's exam profile, search the slides, save the exam, record a grade), but the server, not the model, decides whose data they can reach: the user and session come from server-side state, and every search is filtered to that session. Gemini also transcribes scanned slides, finds topics, counts past-exam questions and embeds text for search. I built the app with Claude Code, Anthropic's coding agent. I wrote the design first, then for each step had it present a plan, wait for my go-ahead, write the code and tests, and summarize what changed. I ran every paid model call myself.",
+    "humanDecisions": "I lock a session's files once it starts, so every exam and score refers to a fixed set of material. Multiple-choice answers are graded by code instead of the model, which is cheaper and can't be argued with, and the grading prompt treats the student's answer as text to grade, so an answer saying \"give full marks\" is ignored. Only the first graded attempt of each exam counts toward topic scores, because the answer key is shown after grading and a retake mostly tests memory; a topic counts as weak below 70% with at least 4 points tested. I checked the agents on my own distributed systems lectures with a script that prints every tool call, the cost, and each saved exam with its answers next to the text of the cited slides, so I could see whether questions really came from those pages. Those runs found real problems: a past midterm with 5 questions was read as 11 because sub-parts were counted separately, so code now merges them; one prompt wording filed three Paxos lectures under older topics and left 48 pages without one; and some PDFs exported from PowerPoint returned scrambled text, which is now detected and sent to OCR. A short quiz costs about $0.06 and a full practice midterm about $0.25 to $0.30. The backend has unit and API tests, including checks that one user can never read another user's data.",
+    "limitations": "It is not hosted: to try it you run it yourself with Docker and your own Gemini API key. A chat assistant meant to tie the agents together is not built yet, so the web app calls the exam writer and grader directly, and writing an exam takes one to three minutes behind a spinner. Grading of written answers is covered by tests with a scripted model but has had little use on real answers so far. The exam writer sometimes files a question under a neighboring topic, and some topic names are slide titles rather than concepts. Repeated slides, such as PowerPoint animation steps, can crowd the search results, and OCR occasionally returns nothing for diagram-heavy slides. Generated questions and model answers can still be wrong, which is why each one cites the pages to check. On Gemini's free tier Google may use what you upload to improve its products, so don't upload material you can't share."
+  },
+  "links": {
+    "demo": null,
+    "video": null,
+    "source": "https://github.com/yangtom0516/ExamStudyAgent"
+  }
+}
